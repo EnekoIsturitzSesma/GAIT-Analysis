@@ -73,7 +73,7 @@ def f1_by_group(preds_win, true_win, groups):
     return pd.DataFrame(rows)
 
 
-def training_loop(model, train_dl, val_dl, num_classes, epochs=100, lr=0.0005, patience=20):
+def training_loop(model, train_dl, val_dl, num_classes, epochs=100, lr=0.0005, patience=20, report=None):
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -126,6 +126,9 @@ def training_loop(model, train_dl, val_dl, num_classes, epochs=100, lr=0.0005, p
         
         scheduler.step(val_f1)
 
+        if report is not None:
+            report(epoch, val_f1)
+
         epoch_bar.set_postfix({
             "Val F1": f"{val_f1:.3f}",
             "LR": f"{optimizer.param_groups[0]['lr']:.6f}"
@@ -149,7 +152,7 @@ def training_loop(model, train_dl, val_dl, num_classes, epochs=100, lr=0.0005, p
 
 
 
-def train_model(X, y, subjects, model_name, norm="subj", epochs=100, lr=0.0003, patience=20, dropout=0.25, cnn_channels=64, kernel_size=5, hidden_size=128, num_layers=2, batch_size=128, split=None, seed=42, out_dir="checkpoints", plot=False):
+def train_model(X, y, subjects, model_name, norm="subj", epochs=100, lr=0.0003, patience=20, dropout=0.25, cnn_channels=64, kernel_size=5, hidden_size=128, num_layers=2, batch_size=128, split=None, seed=44, out_dir="checkpoints", plot=False):
     np.random.seed(seed)
     torch.manual_seed(seed)
 
