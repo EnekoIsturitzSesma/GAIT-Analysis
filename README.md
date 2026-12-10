@@ -21,19 +21,21 @@ Voisard, C., Barrois, R., l’Escalopier, N.d. et al. A Dataset of Clinical Gait
 ## Repository Structure
 
 ```text
-├── datasets/GAIT_signals/dataset       # Default dataset path for scripts and notebooks
+├── datasets/GAIT_signals/dataset           # Default dataset path for scripts and notebooks
 ├── models/   
-│   └── LSTMGait.py                     # Model architecture definition (a small standard LSTM, and the CNN+BiLSTM model)
-├── notebooks/                          # Jupyter notebooks for validation and experimentation
-│   ├── ablation_datasize.ipynb         # Ablation study of the performance of the model across increasing subsets of the training data
-│   ├── data_configuration.ipynb        # Search for the best data configuration for the model (window size, stride, ...)
-│   ├── model_refination.ipynb          # Search for the best model configuration and hyperparameters for the problem
+│   └── LSTMGait.py                         # Model architecture definition (a small standard LSTM, and the CNN+BiLSTM model)
+├── notebooks/                              # Jupyter notebooks for validation and experimentation
+│   ├── ablation_datasize.ipynb             # Ablation study of the performance of the model across increasing subsets of the training data
+│   ├── baseline_comp.ipynb                 # Performance comparison between proposed model and baseline models
+│   ├── leave_one_cohort_out.ipynb          # Leave-one-cohort-out cross validation strategy experiment
+│   ├── parameter_topK_selection.ipynb      # Search for the best model configuration and hyperparameters for the problem
 │   ├── pruebas.ipynb                   
-│   └── sensor_test.ipynb               # Experiment testing the performance of the model across different sensor configurations
-├── src/                                # Python scripts that provide essential functions for the experiments
-│   ├── load_data_gait.py               # Script providing data loading functionality
-│   ├── plot_data_gait.py               # Script providing data plotting functionality
-│   ├── train_LSTMGait.py               # Script providing model training functionality
+│   └── sensor_test.ipynb                   # Experiment testing the performance of the model across different sensor configurations
+├── src/                                    # Python scripts that provide essential functions for the experiments
+│   ├── load_data_gait.py                   # Script providing data loading functionality
+│   ├── plot_data_gait.py                   # Script providing data plotting functionality
+│   ├── train_LSTMGait.py                   # Script providing model training functionality
+│   └── parameter_search.py                 # Script that starts an Optuna parameter search for 200 trials
 └── README.md
 
 
